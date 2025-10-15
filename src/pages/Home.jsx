@@ -77,23 +77,31 @@ const Home = () => {
   const totalPages = Math.ceil(totalProducts / ITEMS_PER_PAGE);
 
   return (
-    <Container maxWidth="xl" sx={{ mt: 3, mb: 4, px: { xs: 2, sm: 3 } }}>
+    <Container 
+      maxWidth="xl" 
+      sx={{ 
+        py: 4,
+        px: { xs: 2, sm: 3, md: 4 },
+      }}
+    >
       <Typography 
         variant="h4" 
         component="h1" 
         gutterBottom 
         align="center"
-        sx={{ mb: 3, fontWeight: 'bold' }}
+        sx={{ 
+          mb: 3, 
+          fontWeight: 700,
+          color: '#1f2937',
+        }}
       >
         Our Products
       </Typography>
 
-      <Box sx={{ mb: 3, display: 'flex', justifyContent: 'center' }}>
-        <FormControl sx={{ minWidth: { xs: '100%', sm: 300 } }}>
-          <InputLabel id="category-select-label">Category</InputLabel>
+      <Box sx={{ mb: 4, display: 'flex', justifyContent: 'center' }}>
+        <FormControl sx={{ minWidth: 300 }}>
+          <InputLabel>Category</InputLabel>
           <Select
-            labelId="category-select-label"
-            id="category-select"
             value={selectedCategory}
             label="Category"
             onChange={handleCategoryChange}
@@ -127,20 +135,22 @@ const Home = () => {
 
       {!loading && !error && (
         <>
-          <Grid container spacing={{ xs: 2, sm: 2, md: 3 }} sx={{ mb: 4 }}>
+          <Box sx={{ 
+            display: 'grid',
+            gridTemplateColumns: {
+              xs: '1fr',
+              sm: 'repeat(2, 1fr)',
+              md: 'repeat(4, 1fr)',
+            },
+            gap: 3,
+            mb: 4,
+          }}>
             {items.map((product) => (
-              <Grid 
-                item 
-                key={product.id} 
-                xs={12} 
-                sm={6} 
-                md={3}
-                sx={{ display: 'flex' }}
-              >
+              <Box key={product.id}>
                 <ProductCard product={product} />
-              </Grid>
+              </Box>
             ))}
-          </Grid>
+          </Box>
 
           {totalPages > 1 && (
             <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
@@ -157,7 +167,15 @@ const Home = () => {
       )}
 
       {!loading && !error && items.length === 0 && (
-        <Typography variant="h6" align="center" sx={{ mt: 4 }}>
+        <Typography 
+          variant="h6" 
+          align="center" 
+          sx={{ 
+            mt: 4,
+            color: '#4a5568',
+            fontWeight: 500,
+          }}
+        >
           No products found
         </Typography>
       )}

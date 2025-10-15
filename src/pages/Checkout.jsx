@@ -55,9 +55,9 @@ const Checkout = () => {
 
   if (cartItems.length === 0) {
     return (
-      <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+      <Container maxWidth="lg" sx={{ py: 4 }}>
         <Paper sx={{ p: 4, textAlign: 'center' }}>
-          <Typography variant="h5" gutterBottom>
+          <Typography variant="h5" gutterBottom color="text.secondary">
             Your cart is empty
           </Typography>
           <Button
@@ -73,9 +73,18 @@ const Checkout = () => {
   }
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-      <Typography variant="h3" component="h1" gutterBottom>
-        Checkout
+    <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Typography 
+        variant="h4" 
+        component="h1" 
+        gutterBottom
+        sx={{
+          fontWeight: 700,
+          color: '#1f2937',
+          mb: 3,
+        }}
+      >
+        Shopping Cart
       </Typography>
 
       <Grid container spacing={3}>
@@ -84,11 +93,11 @@ const Checkout = () => {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>Product</TableCell>
-                  <TableCell align="center">Price</TableCell>
-                  <TableCell align="center">Quantity</TableCell>
-                  <TableCell align="center">Total</TableCell>
-                  <TableCell align="center">Actions</TableCell>
+                  <TableCell sx={{ fontWeight: 600 }}>Product</TableCell>
+                  <TableCell align="center" sx={{ fontWeight: 600 }}>Price</TableCell>
+                  <TableCell align="center" sx={{ fontWeight: 600 }}>Quantity</TableCell>
+                  <TableCell align="center" sx={{ fontWeight: 600 }}>Total</TableCell>
+                  <TableCell align="center" sx={{ fontWeight: 600 }}>Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -99,13 +108,18 @@ const Checkout = () => {
                         <img
                           src={item.thumbnail}
                           alt={item.title}
-                          style={{ width: 60, height: 60, objectFit: 'cover', borderRadius: 4 }}
+                          style={{ 
+                            width: 60, 
+                            height: 60, 
+                            objectFit: 'cover', 
+                            borderRadius: 8,
+                          }}
                         />
-                        <Typography variant="body1">{item.title}</Typography>
+                        <Typography variant="body1" sx={{ fontWeight: 500 }}>{item.title}</Typography>
                       </Box>
                     </TableCell>
                     <TableCell align="center">
-                      ${item.price.toFixed(2)}
+                      <Typography sx={{ fontWeight: 500 }}>${item.price.toFixed(2)}</Typography>
                     </TableCell>
                     <TableCell align="center">
                       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1 }}>
@@ -116,7 +130,9 @@ const Checkout = () => {
                         >
                           <Remove />
                         </IconButton>
-                        <Typography>{item.quantity}</Typography>
+                        <Typography sx={{ fontWeight: 600, minWidth: 30, textAlign: 'center' }}>
+                          {item.quantity}
+                        </Typography>
                         <IconButton
                           size="small"
                           onClick={() => handleIncreaseQuantity(item.id, item.quantity)}
@@ -126,12 +142,19 @@ const Checkout = () => {
                       </Box>
                     </TableCell>
                     <TableCell align="center">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      <Typography sx={{ fontWeight: 600, color: '#3b82f6' }}>
+                        ${(item.price * item.quantity).toFixed(2)}
+                      </Typography>
                     </TableCell>
                     <TableCell align="center">
                       <IconButton
-                        color="error"
                         onClick={() => handleRemoveItem(item.id)}
+                        sx={{
+                          color: '#ef4444',
+                          '&:hover': {
+                            backgroundColor: '#fef2f2',
+                          },
+                        }}
                       >
                         <Delete />
                       </IconButton>
@@ -161,7 +184,7 @@ const Checkout = () => {
 
         <Grid item xs={12} md={4}>
           <Paper sx={{ p: 3 }}>
-            <Typography variant="h5" gutterBottom>
+            <Typography variant="h5" gutterBottom sx={{ fontWeight: 700 }}>
               Order Summary
             </Typography>
             <Divider sx={{ my: 2 }} />
@@ -169,23 +192,23 @@ const Checkout = () => {
             <Box sx={{ mb: 2 }}>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                 <Typography>Subtotal:</Typography>
-                <Typography>${totalPrice.toFixed(2)}</Typography>
+                <Typography sx={{ fontWeight: 500 }}>${totalPrice.toFixed(2)}</Typography>
               </Box>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                 <Typography>Shipping:</Typography>
-                <Typography>Free</Typography>
+                <Typography sx={{ fontWeight: 500, color: '#10b981' }}>Free</Typography>
               </Box>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                 <Typography>Tax:</Typography>
-                <Typography>${(totalPrice * 0.1).toFixed(2)}</Typography>
+                <Typography sx={{ fontWeight: 500 }}>${(totalPrice * 0.1).toFixed(2)}</Typography>
               </Box>
             </Box>
 
             <Divider sx={{ my: 2 }} />
 
             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
-              <Typography variant="h6">Total:</Typography>
-              <Typography variant="h6" color="primary">
+              <Typography variant="h6" sx={{ fontWeight: 700 }}>Total:</Typography>
+              <Typography variant="h6" sx={{ fontWeight: 700, color: '#3b82f6' }}>
                 ${(totalPrice * 1.1).toFixed(2)}
               </Typography>
             </Box>
@@ -195,6 +218,10 @@ const Checkout = () => {
               variant="contained"
               size="large"
               onClick={handleCheckout}
+              sx={{
+                py: 1.5,
+                fontWeight: 600,
+              }}
             >
               Proceed to Checkout
             </Button>
